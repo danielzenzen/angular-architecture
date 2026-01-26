@@ -1,0 +1,39 @@
+<form (ngSubmit)="submit()" autocomplete="off">
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{ 'tenant.form.name' | transloco }}</mat-label>
+    <input matInput [(ngModel)]="form().name" name="name" required />
+    @if (errors()['name']) {
+      <mat-error>{{ 'tenant.form.error.nameRequired' | transloco }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{ 'tenant.form.description' | transloco }}</mat-label>
+    <input matInput [(ngModel)]="form().description" name="description" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{ 'tenant.form.url' | transloco }}</mat-label>
+    <input matInput [(ngModel)]="form().url" name="url" required />
+    @if (errors()['url']) {
+      <mat-error>
+        @if (errors()['url'] === 'URL is required') {
+          {{ 'tenant.form.error.urlRequired' | transloco }}
+        } @else {
+          {{ 'tenant.form.error.urlInvalid' | transloco }}
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-checkbox [(ngModel)]="form().isActive" name="isActive">{{
+    'tenant.form.active' | transloco
+  }}</mat-checkbox>
+  <mat-checkbox [(ngModel)]="form().isRequired" name="isRequired">{{
+    'tenant.form.required' | transloco
+  }}</mat-checkbox>
+
+  <button mat-raised-button color="primary" type="submit">
+    {{ 'tenant.form.update' | transloco }}
+  </button>
+</form>

@@ -1,5 +1,5 @@
 import { createEntityAdapter, type EntityAdapter, type EntityState } from '@ngrx/entity';
-import { createFeature, createReducer, on } from '@ngrx/store';
+import { createFeature, createReducer, createSelector, on } from '@ngrx/store';
 import { initialQueryParams, type QueryParams } from '../shared/models/queryParams.interface';
 import { TenantActions } from './tenant.actions';
 import type { Tenant } from './tenant.model';
@@ -7,7 +7,6 @@ import type { Tenant } from './tenant.model';
 export const tenantsFeatureKey = 'tenants';
 
 export interface TenantState extends EntityState<Tenant> {
-  // additional entities state properties
   selectedTenantId: string | null;
   isLoading: boolean;
   queryParams: QueryParams;
@@ -58,7 +57,8 @@ export const tenantsFeature = createFeature({
   reducer,
   extraSelectors: ({ selectTenantsState }) => ({
     ...tenantAdapter.getSelectors(selectTenantsState),
+    selectCurrentTenant: createSelector(selectTenantsState, (state) =>
+      state.selectedTenantId ? state.entities[state.selectedTenantId] : null,
+    ),
   }),
 });
-
-export const { selectIds, selectEntities, selectAll, selectTotal } = tenantsFeature;

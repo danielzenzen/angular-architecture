@@ -1,53 +1,55 @@
-import { computed, effect, inject, signal } from '@angular/core';
+import { inject, computed } from '@angular/core';
+import {
+  patchState,
+  signalStore,
+  withComputed,
+  withMethods,
+  withState,
+  withHooks,
+} from '@ngrx/signals';
 import { TranslocoService } from '@jsverse/transloco';
 
 export type Language = 'en' | 'de' | 'fr';
-const supportedLanguages = ['en', 'de', 'fr'] as const;
-
-const translocoService = inject(TranslocoService);
-const currentLanguage = signal<Language>(translocoService.getActiveLang() as Language);
-
-translocoService.langChanges$.subscribe((lang) => {
-  if (supportedLanguages.includes(lang as Language)) {
-    currentLanguage.set(lang as Language);
-  }
-});
-
 export type ThemeMode = 'light' | 'dark';
-const themeMode = signal<ThemeMode>('light');
 
-function updateTheme(mode: ThemeMode) {
-  const html = document.documentElement;
-  // Tailwind dark mode: toggles 'dark' class
-  if (mode === 'dark') {
-    html.classList.add('dark');
-  } else {
-    html.classList.remove('dark');
-  }
-  // Material color-scheme
-  html.style.setProperty('color-scheme', mode);
-}
+export const UiSettingsStore = signalStore(
+  { providedIn: 'root' },
+  withState({
+    lang: 'en' as Language,
+    // We use a regular array here to ensure SignalStore maps it cleanly
+    supportedLanguages: ['en', 'de', 'fr'] as Language[],
+    themeMode: 'light' as ThemeMode,
+  }),
+  withComputed((store) => ({
+    // Accessing signals using store.property()
+    isDark: computed(() => store.themeMode() === 'dark'),
+    isLight: computed(() => store.themeMode() === 'light'),
+  })),
+  withMethods((store, transloco = inject(TranslocoService)) => ({
+    setLanguage(newLang: Language) {
+      if (store.supportedLanguages().includes(newLang)) {
+        transloco.setActiveLang(newLang);
+        patchState(store, { lang: newLang });
+      }
+    },
+    setTheme(mode: ThemeMode) {
+      patchState(store, { themeMode: mode });
+      const html = document.documentElement;
+      html.classList.toggle('dark', mode === 'dark');
+      html.style.setProperty('color-scheme', mode);
+    },
+  })),
+  withHooks({
+    onInit(store, transloco = inject(TranslocoService)) {
+      // Sync initial state
+      const current = transloco.getActiveLang() as Language;
+      patchState(store, { lang: current });
 
-effect(() => {
-  updateTheme(themeMode());
-});
-
-export const uiSettingsStore = {
-  currentLanguage,
-  supportedLanguages,
-  setLanguage(lang: Language) {
-    if (supportedLanguages.includes(lang)) {
-      translocoService.setActiveLang(lang);
-      currentLanguage.set(lang);
-    }
-  },
-  isLanguage(lang: Language) {
-    return computed(() => currentLanguage() === lang);
-  },
-  themeMode,
-  setTheme(mode: ThemeMode) {
-    themeMode.set(mode);
-  },
-  isDark: computed(() => themeMode() === 'dark'),
-  isLight: computed(() => themeMode() === 'light'),
-};
+      transloco.langChanges$.subscribe((lang) => {
+        if (lang !== store.lang()) {
+          patchState(store, { lang: lang as Language });
+        }
+      });
+    },
+  }),
+);

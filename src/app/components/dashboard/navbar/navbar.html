@@ -1,0 +1,29 @@
+<mat-toolbar color="primary" class="w-full p-5 flex items-center">
+  <a routerLink="">
+    <span>My App</span>
+  </a>
+  <span class="spacer"></span>
+
+  <nav class="">
+    <a mat-button routerLink="/tenant" routerLinkActive="active">Tenants</a>
+    <a mat-button routerLink="/tenant/create" routerLinkActive="active">Create Tenant</a>
+  </nav>
+
+  <div class="flex items-center">
+    <button
+      mat-icon-button
+      [attr.aria-label]="uiSettings.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      (click)="toggleDarkMode()"
+    >
+      <mat-icon>{{ uiSettings.isDark() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </button>
+    <mat-form-field appearance="outline" class="language-select">
+      <mat-label>Language</mat-label>
+      <mat-select [value]="uiSettings.lang()" (selectionChange)="changeLanguage($event.value)">
+        @for (lang of languages; track lang.code) {
+          <mat-option [value]="lang.code">{{ lang.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+</mat-toolbar>

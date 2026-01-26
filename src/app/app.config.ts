@@ -1,5 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
-import { type ApplicationConfig, isDevMode, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  type ApplicationConfig,
+  isDevMode,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { provideEffects } from '@ngrx/effects';
@@ -7,6 +11,8 @@ import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { routes } from './app.routes';
 import { TranslocoHttpLoader } from './core/uiSettings/transloco-loader';
+import { tenantsFeature } from './core/tenant/tenant.reducer';
+import { TenantEffects } from './core/tenant/tenant.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -22,8 +28,8 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    provideStore(),
-    provideEffects(),
+    provideStore({ [tenantsFeature.name]: tenantsFeature.reducer }),
+    provideEffects([TenantEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
   ],
 };

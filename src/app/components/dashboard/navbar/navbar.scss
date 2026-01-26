@@ -1,0 +1,16 @@
+/* Styles for the Angular Material navbar */
+.mat-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.language-select {
+  min-width: 100px;
+}
