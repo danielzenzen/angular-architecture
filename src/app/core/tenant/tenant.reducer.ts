@@ -57,8 +57,6 @@ export const tenantsFeature = createFeature({
   reducer,
   extraSelectors: ({ selectTenantsState }) => ({
     ...tenantAdapter.getSelectors(selectTenantsState),
-    selectCurrentTenant: createSelector(selectTenantsState, (state) =>
-      state.selectedTenantId ? state.entities[state.selectedTenantId] : null,
-    ),
+    selectCurrentTenant: createSelector(selectTenantsState, (state) => (state.selectedTenantId ? state.entities[state.selectedTenantId] : null)),
   }),
 });

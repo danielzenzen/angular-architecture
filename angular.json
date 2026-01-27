@@ -13,6 +13,7 @@
         "@schematics/angular:component": {
           "style": "scss",
           "inlineStyle": true,
+          "inlineTemplate": false,
           "skipTests": true
         },
         "@schematics/angular:service": {

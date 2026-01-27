@@ -1,6 +1,6 @@
+import { inject } from '@angular/core';
 import type { CanActivateFn } from '@angular/router';
 import { type Language, UiSettingsStore } from './ui-settings.store';
-import { inject } from '@angular/core';
 
 function getBrowserLocale(): Language {
   const uiSettingsStore = inject(UiSettingsStore);

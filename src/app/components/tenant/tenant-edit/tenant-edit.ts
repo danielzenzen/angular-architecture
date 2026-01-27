@@ -1,27 +1,19 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, type OnDestroy, type OnInit } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatError, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
+import type { Observable, Subscription } from 'rxjs';
 import { TenantActions } from '../../../core/tenant/tenant.actions';
 import type { Tenant } from '../../../core/tenant/tenant.model';
-import { tenantsFeature, TenantState } from '../../../core/tenant/tenant.reducer';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { type TenantState, tenantsFeature } from '../../../core/tenant/tenant.reducer';
 
 @Component({
   selector: 'app-tenant-edit',
-  imports: [
-    ReactiveFormsModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatCheckboxModule,
-    MatButtonModule,
-    MatError,
-    TranslocoPipe,
-  ],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule, MatButtonModule, MatError, TranslocoPipe],
   templateUrl: './tenant-edit.html',
   styles: ``,
 })
@@ -60,9 +52,7 @@ export class TenantEdit implements OnInit, OnDestroy {
 
   submit() {
     if (this.form.valid) {
-      this.store.dispatch(
-        TenantActions.update({ data: { id: this.form.value.id, changes: this.form.value } }),
-      );
+      this.store.dispatch(TenantActions.update({ data: { id: this.form.value.id, changes: this.form.value } }));
     } else {
       this.form.markAllAsTouched();
     }

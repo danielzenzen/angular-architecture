@@ -10,9 +10,11 @@ import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
 import { routes } from './app.routes';
-import { TranslocoHttpLoader } from './core/uiSettings/transloco-loader';
-import { tenantsFeature } from './core/tenant/tenant.reducer';
 import { TenantEffects } from './core/tenant/tenant.effects';
+import { tenantsFeature } from './core/tenant/tenant.reducer';
+import { TranslocoHttpLoader } from './core/uiSettings/transloco-loader';
+import { authFeature } from './core/auth/auth.reducer';
+import { AuthEffects } from './core/auth/auth.effects';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -28,8 +30,11 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    provideStore({ [tenantsFeature.name]: tenantsFeature.reducer }),
-    provideEffects([TenantEffects]),
+    provideStore({
+      [tenantsFeature.name]: tenantsFeature.reducer,
+      [authFeature.name]: authFeature.reducer,
+    }),
+    provideEffects([TenantEffects, AuthEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
   ],
 };

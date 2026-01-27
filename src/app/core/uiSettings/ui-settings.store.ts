@@ -1,13 +1,6 @@
-import { inject, computed } from '@angular/core';
-import {
-  patchState,
-  signalStore,
-  withComputed,
-  withMethods,
-  withState,
-  withHooks,
-} from '@ngrx/signals';
+import { computed, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
+import { patchState, signalStore, withComputed, withHooks, withMethods, withState } from '@ngrx/signals';
 
 export type Language = 'en' | 'de' | 'fr';
 export type ThemeMode = 'light' | 'dark';

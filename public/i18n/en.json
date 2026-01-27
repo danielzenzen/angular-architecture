@@ -1,1 +1,12 @@
-{}
+{
+  "tenant.form.name": "Tenant Name",
+  "tenant.form.error.nameRequired": "Name is required.",
+  "tenant.form.description": "Tenant Description",
+  "tenant.form.url": "Tenant URL",
+  "tenant.form.error.urlRequired": "URL is required.",
+  "tenant.form.error.urlInvalid": "URL is not valid.",
+  "tenant.form.active": "Active",
+  "tenant.form.required": "Required",
+  "tenant.form.update": "Update",
+  "tenant.form.create": "Create"
+}

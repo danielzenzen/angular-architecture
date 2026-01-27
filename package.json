@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "biome check ./src && npm run i18n:find",
-    "lint:fix": "biome check --write ./src && npm run i18n:extract",
+    "lint:fix": "biome check --write ./src",
     "lint:ci": "biome ci ./src",
     "i18n:extract": "transloco-keys-manager extract",
     "i18n:find": "transloco-keys-manager find"
@@ -42,6 +42,7 @@
     "@ngrx/signals": "^21.0.1",
     "@ngrx/store": "^21.0.1",
     "@ngrx/store-devtools": "^21.0.1",
+    "angular-oauth2-oidc": "^20.0.2",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

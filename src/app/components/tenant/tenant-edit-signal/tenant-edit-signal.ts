@@ -1,27 +1,19 @@
-import { Component, inject, OnDestroy, OnInit, signal, effect } from '@angular/core';
+import { Component, effect, inject, type OnDestroy, type OnInit, signal } from '@angular/core';
+import { FormsModule, NgModel } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatError, MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
+import { Observable, type Subscription } from 'rxjs';
 import { TenantActions } from '../../../core/tenant/tenant.actions';
 import type { Tenant } from '../../../core/tenant/tenant.model';
-import { tenantsFeature, TenantState } from '../../../core/tenant/tenant.reducer';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { FormsModule, NgModel } from '@angular/forms';
+import { type TenantState, tenantsFeature } from '../../../core/tenant/tenant.reducer';
 
 @Component({
   selector: 'app-tenant-edit',
-  imports: [
-    MatFormFieldModule,
-    MatInputModule,
-    MatCheckboxModule,
-    MatButtonModule,
-    MatError,
-    TranslocoPipe,
-    FormsModule,
-  ],
+  imports: [MatFormFieldModule, MatInputModule, MatCheckboxModule, MatButtonModule, MatError, TranslocoPipe, FormsModule],
   templateUrl: './tenant-edit-signal.html',
   styles: ``,
 })
@@ -41,20 +33,18 @@ export class TenantEditSignal implements OnInit, OnDestroy {
   tenantSubscription!: Subscription;
 
   ngOnInit() {
-    this.tenantSubscription = this.store
-      .select(tenantsFeature.selectCurrentTenant)
-      .subscribe((tenant) => {
-        if (tenant) {
-          this.form.set({
-            id: tenant.id,
-            name: tenant.name,
-            description: tenant.description ?? '',
-            url: tenant.url,
-            isActive: tenant.isActive,
-            isRequired: tenant.isRequired,
-          });
-        }
-      });
+    this.tenantSubscription = this.store.select(tenantsFeature.selectCurrentTenant).subscribe((tenant) => {
+      if (tenant) {
+        this.form.set({
+          id: tenant.id,
+          name: tenant.name,
+          description: tenant.description ?? '',
+          url: tenant.url,
+          isActive: tenant.isActive,
+          isRequired: tenant.isRequired,
+        });
+      }
+    });
   }
 
   validate() {

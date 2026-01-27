@@ -1,1 +1,12 @@
-{}
+{
+  "tenant.form.name": "Name des Mandanten",
+  "tenant.form.error.nameRequired": "Name ist erforderlich.",
+  "tenant.form.description": "Beschreibung des Mandanten",
+  "tenant.form.url": "Mandanten-URL",
+  "tenant.form.error.urlRequired": "URL ist erforderlich.",
+  "tenant.form.error.urlInvalid": "URL ist ungültig.",
+  "tenant.form.active": "Aktiv",
+  "tenant.form.required": "Erforderlich",
+  "tenant.form.update": "Aktualisieren",
+  "tenant.form.create": "Erstellen"
+}

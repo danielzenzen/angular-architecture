@@ -1,1 +1,12 @@
-{}
+{
+  "tenant.form.name": "Nom du locataire",
+  "tenant.form.error.nameRequired": "Le nom est requis.",
+  "tenant.form.description": "Description du locataire",
+  "tenant.form.url": "URL du locataire",
+  "tenant.form.error.urlRequired": "L'URL est requise.",
+  "tenant.form.error.urlInvalid": "L'URL n'est pas valide.",
+  "tenant.form.active": "Actif",
+  "tenant.form.required": "Requis",
+  "tenant.form.update": "Mettre à jour",
+  "tenant.form.create": "Créer"
+}
